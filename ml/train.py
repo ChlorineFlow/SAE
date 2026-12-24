@@ -18,12 +18,12 @@ def predict(model, data, batch_size=1024):
 
 
 def fit(model, train, val, ckpt_dir, lr=1e-3, batch_size=256, max_epochs=20, patience=3,
-        seed=42, frac=1.0, clip=1.0, resume=False):
+        seed=42, frac=1.0, clip=1.0, weight_decay=0.01, resume=False):
     ckpt = Path(ckpt_dir)
     ckpt.mkdir(parents=True, exist_ok=True)
     torch.manual_seed(seed)
     rng = np.random.default_rng(seed)
-    opt = torch.optim.AdamW(model.parameters(), lr=lr)
+    opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=weight_decay)
     loss_fn = nn.BCEWithLogitsLoss()
     hist, best_ap, best_ep, start, spent = [], -1.0, 0, 0, 0.0
 
