@@ -13,3 +13,5 @@
 - Redundant pairs: RMSSD/SDNN 0.97, DBP/MAP 0.97, RR/HR -0.96
 - Events differ from never-event patients at all times (level effect); drift toward onset is small
 - Only 58% of events show falling entropy over last 6 h -> single-step trends are weak
+- Step 9 last-row logistic reference (val): all 28 AP 0.408 / AUROC 0.827; EEG-only 0.379; ECG+vitals 0.323;
+  context-only 0.276; MAP change adds ~0.001. Prevalence 0.114, time-only AP 0.128.
