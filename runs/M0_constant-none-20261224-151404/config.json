@@ -1,0 +1,19 @@
+{
+ "run_id": "M0_constant-none-20261224-151404",
+ "model": "M0_constant",
+ "feature_set": "none",
+ "n_features": 0,
+ "seed": 42,
+ "hyperparameters": {
+  "rate": 0.13617989420890808
+ },
+ "git_commit": "88faa4d",
+ "environment": {
+  "python": "3.13.2",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "numpy": "2.5.5",
+  "pandas": "3.1.2",
+  "sklearn": "1.10.0"
+ },
+ "notes": ""
+}

@@ -1,0 +1,19 @@
+{
+ "run_id": "M1_logistic-baseline28-20261224-151406",
+ "model": "M1_logistic",
+ "feature_set": "baseline28",
+ "n_features": 28,
+ "seed": 42,
+ "hyperparameters": {
+  "C": 0.1
+ },
+ "git_commit": "88faa4d",
+ "environment": {
+  "python": "3.13.2",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "numpy": "2.5.5",
+  "pandas": "3.1.2",
+  "sklearn": "1.10.0"
+ },
+ "notes": ""
+}

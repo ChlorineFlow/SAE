@@ -3,3 +3,7 @@ __pycache__/
 data/
 artifacts/
 sae_data.zip
+runs/**/*.joblib
+runs/**/*.pt
+runs/**/*.pth
+runs/**/*.npz
