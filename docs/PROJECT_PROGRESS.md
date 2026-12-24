@@ -20,3 +20,7 @@
 - ml/features.py: 12 causal engineered features (55-min span), live == batch verified
 - tests: 8 passing (gap handling, no zero-fill, PT2403 +2.1, causality)
 - Step 13 (val, logistic): 28 features AP 0.4077 / AUROC 0.8267; 40 features AP 0.4163 / AUROC 0.8297 (+0.009, within noise). Shared module reproduces Step 9 exactly.
+
+## Phase 4 (preprocessing) - done
+- ml/preprocess.py: train-only scaling, JSON artifact (ml/artifacts/preprocessor.json), flags unscaled
+- Verified: non-binary |mean| <= 0.028, std 0.96-1.01; logistic AP 0.4163 / AUROC 0.8297 reproduces Step 13
