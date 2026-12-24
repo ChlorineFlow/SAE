@@ -92,3 +92,13 @@ def test_features_live_equals_batch():
     batch = F.engineered_for_endpoints(X, ends[:5])
     for k in range(5):
         assert np.array_equal(batch[k], F.engineered_from_window(D.get_window(X, ends[k])))
+
+def test_model_shapes():
+    import torch
+    from ml.models.lstm import LSTMClassifier
+    from ml.models.cross_attention import CrossAttentionNet
+    x, d = torch.randn(4, 72, 27), torch.randn(4, 1)
+    assert LSTMClassifier()(x, d).shape == (4, 1)
+    for kw in [dict(), dict(cross=False), dict(ctx_in_seq=True)]:
+        assert CrossAttentionNet(**kw)(x, d).shape == (4, 1)
+    assert CrossAttentionNet().fused_dim == 81

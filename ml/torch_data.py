@@ -26,6 +26,12 @@ class WindowData:
         for s in range(0, len(order), batch_size):
             yield self.batch(order[s:s + batch_size])
 
+    def every(self, k):
+        """Every k-th window across all patients (for faster validation checks)."""
+        s = object.__new__(WindowData)
+        s.X, s.offsets = self.X, self.offsets
+        s.ends, s.delta, s.y = self.ends[::k], self.delta[::k], self.y[::k]
+        return s
 
 def load_split(root, split, pre):
     """Windows for one split, scaled with the TRAIN-fitted preprocessor."""
