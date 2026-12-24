@@ -24,3 +24,12 @@
 ## Phase 4 (preprocessing) - done
 - ml/preprocess.py: train-only scaling, JSON artifact (ml/artifacts/preprocessor.json), flags unscaled
 - Verified: non-binary |mean| <= 0.028, std 0.96-1.01; logistic AP 0.4163 / AUROC 0.8297 reproduces Step 13
+
+## Phase 6 (Colab setup) - done
+- Repo public; Drive: SAE_Project/sae_data.zip (train/val/test, live, audit); code cloned from GitHub each session
+- Colab: Python 3.13.18, numpy 2.4.6, pandas 2.2.3, sklearn 1.6.1, CPU, 12 GB RAM; 8/8 tests pass (same as laptop)
+
+## Phase 7 (baselines, local) - done
+- All training moved from Colab to the laptop; each run saves config, metrics, figures in runs/<id>/; master table reports/experiment_results.csv
+- Validation AP: M0 0.114 | M1 logistic 0.408 (28) / 0.416 (40) | M2 RF 0.385 / 0.391 | M3 XGB 0.407 (28, d4) / 0.411 (40, d3)
+- Trees do not beat logistic; engineered features give no clear gain; XGB early-stops at 16-135 rounds (patient memorization suspected)

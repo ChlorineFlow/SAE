@@ -1,0 +1,27 @@
+{
+ "run_id": "M3_xgboost-extended40-20261224-152922",
+ "model": "M3_xgboost",
+ "feature_set": "extended40",
+ "n_features": 40,
+ "seed": 42,
+ "hyperparameters": {
+  "max_depth": 3,
+  "learning_rate": 0.05,
+  "n_estimators": 500,
+  "subsample": 0.8,
+  "colsample_bytree": 0.8,
+  "early_stopping_rounds": 30,
+  "eval_metric": "aucpr",
+  "n_jobs": 4,
+  "best_iteration": 114
+ },
+ "git_commit": "cfbc038",
+ "environment": {
+  "python": "3.13.2",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "numpy": "2.5.5",
+  "pandas": "3.1.2",
+  "sklearn": "1.10.0"
+ },
+ "notes": ""
+}
