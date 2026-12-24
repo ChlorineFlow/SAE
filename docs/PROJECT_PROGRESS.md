@@ -33,3 +33,5 @@
 - All training moved from Colab to the laptop; each run saves config, metrics, figures in runs/<id>/; master table reports/experiment_results.csv
 - Validation AP: M0 0.114 | M1 logistic 0.408 (28) / 0.416 (40) | M2 RF 0.385 / 0.391 | M3 XGB 0.407 (28, d4) / 0.411 (40, d3)
 - Trees do not beat logistic; engineered features give no clear gain; XGB early-stops at 16-135 rounds (patient memorization suspected)
+- M4 LSTM first attempt (lr 1e-3, full epochs): train loss 0.29 -> 0.09, val AP 0.317 -> 0.236 (best 0.317, AUROC 0.772): memorizes patients; smoke test with 117 steps reached AP 0.412, so peak is within the first epoch
+- M4 LSTM regularized (hidden 16, dropout 0.5, wd 0.1, lr 3e-4, 5% checkpoints): best val AP 0.4100 / AUROC 0.8245 / Brier 0.0833 at checkpoint 13; smooth curve, mild decline after. Ties logistic and XGBoost. 2,898 params. History adds nothing measurable beyond the latest reading in this simulator. Selected LSTM config for seeds 17/42/73: h16_d50_wd01_f5.

@@ -1,0 +1,6 @@
+{
+ "n_in": 27,
+ "hidden": 16,
+ "layers": 1,
+ "dropout": 0.5
+}

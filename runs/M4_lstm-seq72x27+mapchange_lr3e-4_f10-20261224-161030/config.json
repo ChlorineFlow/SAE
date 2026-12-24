@@ -1,0 +1,30 @@
+{
+ "run_id": "M4_lstm-seq72x27+mapchange_lr3e-4_f10-20261224-161030",
+ "model": "M4_lstm",
+ "feature_set": "seq72x27+mapchange_lr3e-4_f10",
+ "n_features": 28,
+ "seed": 42,
+ "hyperparameters": {
+  "n_in": 27,
+  "hidden": 64,
+  "layers": 1,
+  "dropout": 0.2,
+  "lr": 0.0003,
+  "weight_decay": 0.01,
+  "batch_size": 256,
+  "max_epochs": 60,
+  "patience": 8,
+  "clip": 1.0,
+  "frac": 0.1,
+  "seed": 42
+ },
+ "git_commit": "865859a",
+ "environment": {
+  "python": "3.13.2",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "numpy": "2.5.5",
+  "pandas": "3.1.2",
+  "sklearn": "1.10.0"
+ },
+ "notes": "config lr3e-4_f10"
+}
