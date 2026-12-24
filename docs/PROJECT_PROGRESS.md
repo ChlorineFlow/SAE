@@ -8,10 +8,9 @@
   time-only baseline AP 0.128 vs prevalence 0.114, AUROC 0.546; no events before ~minute 725
 - generate.py reviewed: hidden states s, b, a drive signals and hazard; ceiling on achievable AP
 
-## Phase 2 (EDA, train only) - in progress
-- EEG entropy/delta/alpha/coherence separate classes most (SMD 0.75-0.95); sedation confounds EEG
-- Redundant pairs: RMSSD/SDNN 0.97, DBP/MAP 0.97, RR/HR -0.96
-- Events differ from never-event patients at all times (level effect); drift toward onset is small
-- Only 58% of events show falling entropy over last 6 h -> single-step trends are weak
-- Step 9 last-row logistic reference (val): all 28 AP 0.408 / AUROC 0.827; EEG-only 0.379; ECG+vitals 0.323;
-  context-only 0.276; MAP change adds ~0.001. Prevalence 0.114, time-only AP 0.128.
+## Phase 2 EDA - done
+- Patient groups (train): 1123 no event, 698 event with positive windows, 99 late event (no positive window)
+- Positive windows per event patient: median 140 of max 144 -> effective n is ~698 patients
+- Risk by ventilation 8.7/20.1%, vasopressor 8.8/24.6%, sedation 8.1 -> 31%; ventilation x sedation interaction
+- Sedation/ventilation/vasopressor change within patients (90/56/57%) -> M5 latest-context design confounds LSTM vs Transformer; plan a matched variant
+- Last-row logistic reference (val): AP 0.408, AUROC 0.827
