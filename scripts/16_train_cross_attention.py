@@ -48,7 +48,7 @@ print(f"train {len(train)} windows | validation {len(val)} (checks on {len(val_f
 
 torch.manual_seed(SEED)
 model = CrossAttentionNet(**cfg)
-assert model.fused_dim == 81
+assert model.fused_dim == 2 * args.d + 16 + 1
 print("parameters:", sum(p.numel() for p in model.parameters()), "| fused size:", model.fused_dim)
 print("settings:", hyper)
 name = "xattn_smoke" if args.smoke else f"xattn_{args.tag}_seed{SEED}"
