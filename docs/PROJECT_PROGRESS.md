@@ -39,3 +39,8 @@
 
 - M5 over seeds 17/42/73 (d16, dropout 0.5, wd 0.1): cross AP 0.4164/0.4241/0.4153 (mean 0.4186); no-cross 0.4211/0.4085/0.4192 (mean 0.4163). Mean gap +0.002, one seed in three favours cross. AUROC 0.825 vs 0.823, Brier 0.0842 vs 0.0830; cross costs ~2x time. RQ5: no measurable benefit. Seed-17 cross run had one 684 s checkpoint (laptop stall), so its logged time is inflated.
 - All models within ~0.01 AP of 0.41-0.42 on validation; logistic best AUROC/Brier. Latest reading + MAP change carries nearly all signal in this simulator.
+
+## Phase 12 ablations (validation, 28 baseline features, single run each)
+- Single group, logistic AP: EEG 0.379, vitals 0.315, ECG 0.285, context 0.276 (prevalence 0.114). All 0.408.
+- Remove one (logistic / XGB): EEG -0.082 / -0.108; vitals -0.009 / -0.002; ECG -0.003 / +0.007; context +0.007 / -0.009.
+- EEG dominates (generator builds it as a readout of the brain state); ECG redundant with vitals (mean RR = 60000/HR); context adds nothing detectable. Differences <0.01 are noise. No groups dropped.
