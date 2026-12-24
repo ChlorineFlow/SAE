@@ -68,3 +68,27 @@ def test_train_counts():
     assert X.shape == (736225, 27)
     assert len(ends) == 599905 and int(y.sum()) == 81695
     assert not np.isnan(delta).any()
+
+from ml import features as F
+
+
+def test_engineered_values_and_causality():
+    rng = np.random.default_rng(0)
+    w = rng.uniform(1, 2, size=(72, 27)).astype("float32")
+    f = F.engineered_from_window(w)
+    assert f.shape == (12,) and np.isfinite(f).all()
+    i = F.IDX
+    assert f[0] == pytest.approx(w[-12:, i["heart_rate_bpm"]].mean(), rel=1e-5)
+    assert f[11] == pytest.approx(w[-1, i["sbp_mmhg"]] - w[-1, i["dbp_mmhg"]], rel=1e-5)
+    w2 = w.copy(); w2[:-12] += 100                       # change only rows older than the last 12
+    g = F.engineered_from_window(w2)
+    assert np.allclose(f, g)                             # nothing older than 12 rows is used
+
+
+@needs_data
+def test_features_live_equals_batch():
+    df = D.load_csv(ROOT / "data" / "live" / "synthetic_live_PT2403.csv")
+    X, ends, _, _ = D.to_arrays(df)
+    batch = F.engineered_for_endpoints(X, ends[:5])
+    for k in range(5):
+        assert np.array_equal(batch[k], F.engineered_from_window(D.get_window(X, ends[k])))
