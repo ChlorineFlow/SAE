@@ -1,0 +1,14 @@
+model,feature_set,runs,ap_mean,ap_std,ap_min,ap_max,auroc_mean,brier_mean,minutes_mean
+M0_constant,none,1,0.114,,0.114,0.114,0.5,0.1015,0.0
+M1_logistic,baseline28,3,0.4076,0.0001,0.4076,0.4077,0.8267,0.0827,0.0128
+M1_logistic,extended40,3,0.4162,0.0001,0.4162,0.4163,0.8297,0.0823,0.0339
+M2_random_forest,baseline28,1,0.3854,,0.3854,0.3854,0.8149,0.0844,1.6283
+M2_random_forest,extended40,1,0.3908,,0.3908,0.3908,0.8152,0.0844,2.37
+M3_xgboost,baseline28,3,0.4027,0.0039,0.3991,0.4068,0.8171,0.085,0.1106
+M3_xgboost,extended40,3,0.406,0.0086,0.3961,0.4111,0.8199,0.0832,0.1583
+M4_lstm,seq72x27+mapchange,1,0.3168,,0.3168,0.3168,0.7723,0.0985,7.4317
+M4_lstm,seq72x27+mapchange_h16_d50_wd01_f5,3,0.4115,0.0058,0.4065,0.4179,0.8234,0.083,1.3444
+M4_lstm,seq72x27+mapchange_lr3e-4_f10,1,0.4093,,0.4093,0.4093,0.8274,0.0836,2.005
+M5_cross_attention,cross_d16_cross,3,0.4186,0.0048,0.4153,0.4241,0.8251,0.0842,16.1394
+M5_cross_attention,cross_f3_v8,1,0.4234,,0.4234,0.4234,0.8211,0.086,10.15
+M5_cross_attention,nocross_d16_nocross,3,0.4163,0.0068,0.4085,0.4211,0.823,0.083,5.7761
