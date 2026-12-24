@@ -1,0 +1,41 @@
+{
+ "run_id": "ABL_xgboost-EEG+VIT-20261224-185338",
+ "model": "ABL_xgboost",
+ "feature_set": "EEG+VIT",
+ "n_features": 16,
+ "seed": 42,
+ "hyperparameters": {
+  "max_depth": 4,
+  "learning_rate": 0.05,
+  "n_estimators": 120,
+  "subsample": 0.8,
+  "colsample_bytree": 0.8,
+  "columns": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   27
+  ]
+ },
+ "git_commit": "3f44eb1",
+ "environment": {
+  "python": "3.13.2",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "numpy": "2.5.5",
+  "pandas": "3.1.2",
+  "sklearn": "1.10.0"
+ },
+ "notes": "modality ablation, 28 baseline features"
+}
