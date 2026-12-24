@@ -1,0 +1,32 @@
+{
+ "run_id": "M5_cross_attention-cross_d16_cross-20261224-172714",
+ "model": "M5_cross_attention",
+ "feature_set": "cross_d16_cross",
+ "n_features": 28,
+ "seed": 42,
+ "hyperparameters": {
+  "d": 16,
+  "heads": 4,
+  "dropout": 0.5,
+  "cross": true,
+  "ctx_in_seq": false,
+  "lr": 0.0003,
+  "weight_decay": 0.1,
+  "batch_size": 256,
+  "max_epochs": 40,
+  "patience": 8,
+  "clip": 1.0,
+  "frac": 0.03,
+  "val_stride": 8,
+  "seed": 42
+ },
+ "git_commit": "b2b231d",
+ "environment": {
+  "python": "3.13.2",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "numpy": "2.5.5",
+  "pandas": "3.1.2",
+  "sklearn": "1.10.0"
+ },
+ "notes": "config d16_cross"
+}
