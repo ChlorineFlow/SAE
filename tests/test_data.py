@@ -1,0 +1,70 @@
+from pathlib import Path
+import numpy as np
+import pandas as pd
+import pytest
+from ml import data as D
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def make_df(spec):
+    rows = [{"patient_id": pid, "minutes_since_sepsis": m, "map_mmhg": m / 5.0}
+            for pid, minutes in spec.items() for m in minutes]
+    return pd.DataFrame(rows).astype({"patient_id": "string"})
+
+
+SPEC = {"A": list(range(5, 405, 5)),                                   # 80 rows -> 9 windows
+        "B": list(range(5, 205, 5)) + list(range(300, 700, 5))}        # 40 rows | gap | 80 rows
+
+
+def test_feature_lists():
+    assert (len(D.EEG_COLS), len(D.ECG_COLS), len(D.VITAL_COLS), len(D.CONTEXT_COLS)) == (8, 3, 7, 9)
+    assert len(D.SEQ_FEATURES) == 27 == len(set(D.SEQ_FEATURES))
+    assert not set(D.SEQ_FEATURES) & set(D.TARGET_COLS + [D.ID_COL, D.TIME_COL, D.STORED_MAP_CHANGE])
+
+
+def test_window_count_and_gap_handling():
+    df = make_df(SPEC)
+    ends = D.endpoint_positions(df)
+    assert len(ends) == 9 + 0 + 9          # A: 9, B first run 0, B second run 9
+
+
+def test_windows_never_cross_patients_or_gaps():
+    df = make_df(SPEC)
+    for e in D.endpoint_positions(df):
+        start = e - D.WINDOW_LEN + 1
+        assert df.patient_id[start] == df.patient_id[e]
+        assert df.minutes_since_sepsis[e] - df.minutes_since_sepsis[start] == 355
+
+
+def test_map_change_formula_and_no_fill():
+    assert D.window_map_change(np.arange(72, dtype=float)) == 12.0
+    ch = D.endpoint_map_change(make_df(SPEC))
+    assert ch.isna().sum() == 12 + 12 + 12            # first 12 rows of each of the 3 runs
+    ends = D.endpoint_positions(make_df(SPEC))
+    assert (ch.to_numpy()[ends] == 12.0).all()
+
+
+needs_data = pytest.mark.skipif(not (ROOT / "data" / "live" / "synthetic_live_PT2403.csv").exists(),
+                                reason="dataset not present")
+
+
+@needs_data
+def test_pt2403_map_change_at_minute_360():
+    df = D.load_csv(ROOT / "data" / "live" / "synthetic_live_PT2403.csv")
+    X, ends, delta, y = D.to_arrays(df)
+    assert y is None
+    assert df.minutes_since_sepsis[ends[0]] == 360
+    assert delta[0] == pytest.approx(2.1, abs=1e-5)
+    w = D.get_window(X, ends[0])
+    assert w.shape == (72, 27)
+    assert df.minutes_since_sepsis[ends[0] - 71] == 5
+
+
+@needs_data
+def test_train_counts():
+    df = D.load_csv(ROOT / "data" / "raw" / "synthetic_sae_train.csv")
+    X, ends, delta, y = D.to_arrays(df)
+    assert X.shape == (736225, 27)
+    assert len(ends) == 599905 and int(y.sum()) == 81695
+    assert not np.isnan(delta).any()
