@@ -1,0 +1,7 @@
+{
+ "d": 32,
+ "heads": 4,
+ "dropout": 0.2,
+ "cross": true,
+ "ctx_in_seq": false
+}
