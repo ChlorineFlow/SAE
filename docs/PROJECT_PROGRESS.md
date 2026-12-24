@@ -14,3 +14,9 @@
 - Risk by ventilation 8.7/20.1%, vasopressor 8.8/24.6%, sedation 8.1 -> 31%; ventilation x sedation interaction
 - Sedation/ventilation/vasopressor change within patients (90/56/57%) -> M5 latest-context design confounds LSTM vs Transformer; plan a matched variant
 - Last-row logistic reference (val): AP 0.408, AUROC 0.827
+
+## Phase 3 (features) - in progress
+- ml/data.py: window builder, endpoint MAP change, 27-feature modality order (8 EEG, 3 ECG, 7 vitals, 9 context)
+- ml/features.py: 12 causal engineered features (55-min span), live == batch verified
+- tests: 8 passing (gap handling, no zero-fill, PT2403 +2.1, causality)
+- Step 13 (val, logistic): 28 features AP 0.4077 / AUROC 0.8267; 40 features AP 0.4163 / AUROC 0.8297 (+0.009, within noise). Shared module reproduces Step 9 exactly.
