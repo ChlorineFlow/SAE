@@ -47,3 +47,4 @@
 
 - Window-length sensitivity (logistic, val): AP 0.4076 (last row) -> 0.4132 (1 h mean) -> 0.4287 (4 h) -> 0.4303 (6 h mean) -> 0.4318 (last + 6 h mean); AUROC 0.827 -> 0.837, Brier 0.0827 -> 0.0808. Monotone gain from averaging (denoising of slow hidden states); trend term adds ~0.001-0.003. Corrects the earlier claim that history adds nothing: true for LSTM/Transformer (overfit), not for a simple 6 h mean.
 - tests: 9 passed locally
+- Paired patient-level bootstrap (1000 draws, val): 6 h mean vs latest row +0.022 AP [-0.005, +0.051]; latest + 6 h mean vs latest +0.024 [+0.004, +0.045]; trend term +0.002 [-0.012, +0.017]. Gain from averaging likely real but small; chosen post hoc on validation, so only the frozen test can confirm. Proposed 55-feature set (27 latest + MAP change + 27 six-hour means).
