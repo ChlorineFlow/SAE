@@ -96,11 +96,16 @@ def score(label, d):
 # ---- fast bootstrap AP: whole-patient resampling as integer weights on windows ----
 def prep(y, p, codes):
     o = np.argsort(-p, kind="stable")
-    return y[o].astype(float), codes[o]
+    ps = p[o]
+    group_end = np.flatnonzero(np.r_[ps[1:] != ps[:-1], True])      # last window of each distinct score
+    return y[o].astype(float), codes[o], group_end
 
-def wap(ys, cs, counts):
+def wap(ys, cs, ge, counts):
+    """Weighted average precision with tied scores treated as one threshold (same as sklearn)."""
     w = counts[cs]; wy = w * ys
-    return float((wy * np.cumsum(wy) / np.maximum(np.cumsum(w), 1)).sum() / wy.sum())
+    cw, cwy = np.cumsum(w)[ge], np.cumsum(wy)[ge]
+    tp = np.diff(cwy, prepend=0.0)
+    return float((tp * cwy / np.maximum(cw, 1)).sum() / cwy[-1])
 
 def bootstrap(d, P, B=1000, seed=2026):
     codes, uniq = pd.factorize(d["pid"])
@@ -109,8 +114,8 @@ def bootstrap(d, P, B=1000, seed=2026):
     out = {k: np.empty(B) for k in P}
     for b in range(B):
         counts = np.bincount(rng.integers(0, len(uniq), len(uniq)), minlength=len(uniq))
-        for k, (ys, cs) in S.items():
-            out[k][b] = wap(ys, cs, counts)
+        for k, (ys, cs, ge) in S.items():
+            out[k][b] = wap(ys, cs, ge, counts)
     return out
 
 # ================= STAGE 1: validation data only =================
@@ -124,8 +129,8 @@ for label in LABELS:
     diff = float(np.abs(score(label, val) - stored["p"]).max())
     wdiff = 0.0
     if label != "M0_constant":
-        ys, cs = prep(val["y"], stored["p"], cv)
-        wdiff = abs(wap(ys, cs, np.ones(len(uv))) - average_precision_score(val["y"], stored["p"]))
+        ys, cs, ge = prep(val["y"], stored["p"], cv)
+        wdiff = abs(wap(ys, cs, ge, np.ones(len(uv))) - average_precision_score(val["y"], stored["p"]))
     good = diff < 1e-4 and wdiff < 1e-3
     ok &= good
     print(f"  {'ok  ' if good else 'FAIL'} {label:22s} max score difference {diff:.1e}   bootstrap-AP check {wdiff:.1e}")
