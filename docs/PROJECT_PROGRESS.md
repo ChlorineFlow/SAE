@@ -69,3 +69,7 @@
 ## Backend (FastAPI) - done
 - backend/api.py: /health, /model/info, /patients, /readings, /patients/{id}/status, /history, /reset, /simulation/reset; one StreamingScorer per patient; 409 for duplicate/out-of-order readings; 422 for non-finite or missing fields; no score during warm-up; audit.csv never loaded by the backend.
 - tests: 18 passed (8 API tests including PT2403 replay equal to offline reference)
+
+## Dashboard (Streamlit) - done
+- frontend/dashboard.py: replay through the API (start/pause/resume/skip warm-up/reset, 1-20 readings per second, patient switching), warm-up progress with no score until 72 readings, score trend with the alert threshold, 6 h signal panels, alerts, model info, synthetic-data banner; true outcome only read from audit.csv after the replay ends and the reveal box is ticked.
+- Verified by running: PT2401 replay to ~31 h with scores below the threshold.
