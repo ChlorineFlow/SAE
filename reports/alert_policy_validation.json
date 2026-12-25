@@ -1,0 +1,19 @@
+{
+ "model_run": "M1_logistic-last+mean72_55-20261225-112329",
+ "rule": {
+  "consecutive": 3,
+  "cooldown_minutes": 60,
+  "horizon_minutes": 720
+ },
+ "threshold": 0.4,
+ "validation": {
+  "threshold": 0.4,
+  "alerts": 429.0,
+  "false_per_24h": 0.740350236187593,
+  "alert_precision": 0.5407925407925408,
+  "events_detected": 34.0,
+  "detection_rate": 0.4473684210526316,
+  "median_lead_h": 8.458333333333334,
+  "window_f1": 0.38761974944731026
+ }
+}
