@@ -9,3 +9,4 @@ runs/**/*.pth
 runs/**/*.npz
 checkpoints/
 checkpoints/
+reports/test/predictions/
