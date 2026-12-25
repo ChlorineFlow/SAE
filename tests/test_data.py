@@ -102,3 +102,13 @@ def test_model_shapes():
     for kw in [dict(), dict(cross=False), dict(ctx_in_seq=True)]:
         assert CrossAttentionNet(**kw)(x, d).shape == (4, 1)
     assert CrossAttentionNet().fused_dim == 81
+
+@needs_data
+def test_window_mean_live_equals_batch():
+    df = D.load_csv(ROOT / "data" / "live" / "synthetic_live_PT2403.csv")
+    X, ends, _, _ = D.to_arrays(df)
+    batch = F.window_mean_for_endpoints(X, ends[:5])
+    for k in range(5):
+        live = F.window_mean_from_window(D.get_window(X, ends[k]))
+        assert np.allclose(batch[k], live, rtol=1e-5, atol=1e-4)
+        assert np.allclose(live, D.get_window(X, ends[k]).mean(axis=0), rtol=1e-5, atol=1e-4)

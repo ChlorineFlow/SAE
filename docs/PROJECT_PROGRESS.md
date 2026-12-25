@@ -44,3 +44,6 @@
 - Single group, logistic AP: EEG 0.379, vitals 0.315, ECG 0.285, context 0.276 (prevalence 0.114). All 0.408.
 - Remove one (logistic / XGB): EEG -0.082 / -0.108; vitals -0.009 / -0.002; ECG -0.003 / +0.007; context +0.007 / -0.009.
 - EEG dominates (generator builds it as a readout of the brain state); ECG redundant with vitals (mean RR = 60000/HR); context adds nothing detectable. Differences <0.01 are noise. No groups dropped.
+
+- Window-length sensitivity (logistic, val): AP 0.4076 (last row) -> 0.4132 (1 h mean) -> 0.4287 (4 h) -> 0.4303 (6 h mean) -> 0.4318 (last + 6 h mean); AUROC 0.827 -> 0.837, Brier 0.0827 -> 0.0808. Monotone gain from averaging (denoising of slow hidden states); trend term adds ~0.001-0.003. Corrects the earlier claim that history adds nothing: true for LSTM/Transformer (overfit), not for a simple 6 h mean.
+- tests: 9 passed locally

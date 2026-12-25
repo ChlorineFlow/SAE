@@ -43,3 +43,17 @@ def engineered_for_endpoints(X, ends):
     for k, e in enumerate(ends):
         out[k] = engineered_from_window(X[e - WINDOW_LEN + 1: e + 1])
     return out
+
+def window_mean_from_window(w):
+    """Mean of all 72 rows, (27,) float32. Used live and offline."""
+    assert w.shape == (WINDOW_LEN, len(SEQ_FEATURES))
+    return w.mean(axis=0, dtype="float64").astype("float32")
+
+
+def window_mean_for_endpoints(X, ends):
+    """Batch version via a running sum. Row e's mean covers rows e-71 .. e."""
+    C = np.vstack([np.zeros((1, X.shape[1]), "float64"), np.cumsum(X, axis=0, dtype="float64")])
+    return ((C[ends + 1] - C[ends + 1 - WINDOW_LEN]) / WINDOW_LEN).astype("float32")
+
+
+MEAN_NAMES = [f"mean72_{c}" for c in SEQ_FEATURES]
