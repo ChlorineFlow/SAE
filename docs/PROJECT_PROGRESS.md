@@ -60,3 +60,8 @@
 - Event level (frozen policy): 26/68 detected (38.2%), median lead 8.2 h, false alerts 0.69 per 24 h strict / 0.38 lenient.
 - Sensitivity: from minute 720 AP 0.356; time-only AP 0.121 / AUROC 0.557; AUROC within sedation levels 0-2 about 0.77-0.78.
 - Stage 1 of the evaluation script caught a tie-handling error in the fast bootstrap AP before the test set was touched; fixed, freeze unaffected.
+
+## Final model export (tag freeze-v1 model)
+- final_model/: M1 logistic 55 features, preprocessor, alert policy (0.40, 3 in a row, 60 min cooldown), metadata, PT2403 reference scores. ml/inference.py StreamingScorer (numpy only).
+- Parity: streaming == offline (max diff 1.2e-7 over 3074 validation windows; 26 alerts identical); 6 replay patients first score at minute 360; PT2403 MAP change +2.1; duplicates/out-of-order/non-finite rejected; gap restarts history.
+- Replay alerts under the frozen policy: PT2401 4, PT2402 7, PT2403 0 (missed event), PT2404-06 0.
