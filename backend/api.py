@@ -25,6 +25,7 @@ class Patient:
         self.scorer = StreamingScorer(PKG)
         self.history, self.alerts = [], []
         self.latest, self.received = None, 0
+        self.explain = None
 
 
 patients = {}
@@ -78,6 +79,7 @@ def post_reading(r: Reading):
     p.received += 1
     p.latest = dict(minute=minute, **d)
     if res["status"] == "ok":
+        p.explain = {k: res[k] for k in ("contributions", "intercept", "top_features")}
         p.history.append(dict(minute=minute, score=res["score"], alert=res["alert"]))
         if res["alert"]:
             p.alerts.append(minute)
@@ -96,6 +98,7 @@ def patient_status(pid: str):
                 latest_score=last["score"] if last else None,
                 consecutive_above_threshold=p.scorer.above if ready else 0,
                 threshold=POLICY["threshold"], alerts=p.alerts, latest_reading=p.latest,
+                explanation=p.explain if ready else None,                
                 disclaimer=META["disclaimer"])
 
 

@@ -10,6 +10,9 @@ from ml.preprocess import Preprocessor
 N_FEATURES = 55
 MAP_IDX = D.SEQ_FEATURES.index("map_mmhg")
 
+_r = lambda a, b: list(range(a, b))
+GROUPS = {"EEG": _r(0, 8) + _r(28, 36), "ECG": _r(8, 11) + _r(36, 39),
+          "Vitals": _r(11, 18) + [27] + _r(39, 46), "Clinical context": _r(18, 27) + _r(46, 55)}
 
 class StreamingScorer:
     """One instance per patient: keeps the last 72 readings and the alert state."""
@@ -19,6 +22,7 @@ class StreamingScorer:
         self.pre = Preprocessor.load(pkg / "preprocessor.json")
         m = json.loads((pkg / "model_coefficients.json").read_text())
         self.coef = np.array(m["coef"], dtype="float64")
+        self.names = m["features"]
         self.intercept = float(m["intercept"])
         pol = json.loads((pkg / "alert_policy.json").read_text())
         self.threshold, self.k, self.cooldown = pol["threshold"], pol["consecutive"], pol["cooldown_minutes"]
@@ -52,5 +56,9 @@ class StreamingScorer:
         alert = False
         if self.above >= self.k and (self.last_alert is None or minute - self.last_alert >= self.cooldown):
             alert, self.last_alert = True, minute
+        c = x.astype("float64") * self.coef
+        top = [dict(feature=self.names[i], value=float(c[i])) for i in np.argsort(-np.abs(c))[:5]]
         return dict(status="ok", minute=minute, score=score, map_change=delta,
-                    consecutive_above=self.above, alert=alert, note=note)
+                    consecutive_above=self.above, alert=alert, note=note,
+                    contributions={g: float(c[i].sum()) for g, i in GROUPS.items()},
+                    intercept=self.intercept, top_features=top)

@@ -176,6 +176,22 @@ def render():
     sub.update_layout(title="Last 6 hours of readings (hours since sepsis onset)", height=380,
                       margin=dict(l=10, r=10, t=60, b=10))
     st.plotly_chart(sub, key="signals_chart")
+    
+    ex = s.get("explanation")
+    if s["ready"] and ex:
+        st.subheader("Why this score? Contribution by signal group")
+        c = ex["contributions"]
+        fig_e = go.Figure(go.Bar(x=list(c.values()), y=list(c.keys()), orientation="h",
+                                 marker_color=["#c0392b" if v > 0 else "#2874a6" for v in c.values()]))
+        fig_e.update_layout(height=230, xaxis_title="contribution to the log-odds (right raises the score)",
+                            margin=dict(l=10, r=10, t=10, b=10))
+        st.plotly_chart(fig_e, key="explain_chart")
+        total = sum(c.values()) + ex["intercept"]
+        st.caption(f"The four groups sum to {sum(c.values()):+.2f}. Adding the baseline {ex['intercept']:+.2f} gives "
+                   f"log-odds {total:+.2f}, which is the score {s['latest_score']:.3f}. This shows how the simulated "
+                   "model combined its inputs, not a medical cause.")
+        st.write("Largest single contributions (mean72_ = six-hour mean): " +
+                 "; ".join(f"{t['feature']} ({t['value']:+.2f})" for t in ex["top_features"]))
 
     last = df.iloc[n - 1]
     left, right = st.columns(2)

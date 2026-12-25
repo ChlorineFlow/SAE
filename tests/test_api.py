@@ -98,3 +98,14 @@ def test_replay_pt2403_matches_offline_reference():
     assert st["ready"] and st["readings_received"] == len(recs)
     assert "onset" not in json.dumps(st).lower()
     assert len(client.get("/patients/PT2403/history").json()["history"]) == len(ref)
+
+@needs_data
+def test_contributions_add_up_to_the_score():
+    import math
+    import pandas as pd
+    recs = json.loads(pd.read_csv(PT2403, dtype={"patient_id": "string"}).to_json(orient="records"))
+    for rec in recs[:72]:
+        r = client.post("/readings", json=rec).json()
+    logit = sum(r["contributions"].values()) + r["intercept"]
+    assert abs(1 / (1 + math.exp(-logit)) - r["score"]) < 1e-9
+    assert len(r["top_features"]) == 5

@@ -73,3 +73,8 @@
 ## Dashboard (Streamlit) - done
 - frontend/dashboard.py: replay through the API (start/pause/resume/skip warm-up/reset, 1-20 readings per second, patient switching), warm-up progress with no score until 72 readings, score trend with the alert threshold, 6 h signal panels, alerts, model info, synthetic-data banner; true outcome only read from audit.csv after the replay ends and the reveal box is ticked.
 - Verified by running: PT2401 replay to ~31 h with scores below the threshold.
+
+## Explainability (frozen logistic model, validation data only)
+- Group permutation importance (AP drop from 0.4318): EEG 0.294, vitals 0.065, context 0.011, ECG 0.007. Blocks: six-hour means 0.184, latest values 0.157 (near-copies, both understated). Top feature: six-hour mean of EEG spectral entropy (coef -0.549).
+- Sedation/ventilation means have negative coefficients (conditional on EEG: sedation explains part of the EEG slowing). Logistic log-odds split exactly: PT2401 example EEG +2.44, ECG -0.10, vitals +1.02, context -0.34, intercept -2.32 -> 0.70 -> score 0.668.
+- Describes the model in a simulator where EEG is built as a readout of the outcome driver; not causal, not clinical.
