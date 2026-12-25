@@ -65,3 +65,7 @@
 - final_model/: M1 logistic 55 features, preprocessor, alert policy (0.40, 3 in a row, 60 min cooldown), metadata, PT2403 reference scores. ml/inference.py StreamingScorer (numpy only).
 - Parity: streaming == offline (max diff 1.2e-7 over 3074 validation windows; 26 alerts identical); 6 replay patients first score at minute 360; PT2403 MAP change +2.1; duplicates/out-of-order/non-finite rejected; gap restarts history.
 - Replay alerts under the frozen policy: PT2401 4, PT2402 7, PT2403 0 (missed event), PT2404-06 0.
+
+## Backend (FastAPI) - done
+- backend/api.py: /health, /model/info, /patients, /readings, /patients/{id}/status, /history, /reset, /simulation/reset; one StreamingScorer per patient; 409 for duplicate/out-of-order readings; 422 for non-finite or missing fields; no score during warm-up; audit.csv never loaded by the backend.
+- tests: 18 passed (8 API tests including PT2403 replay equal to offline reference)
