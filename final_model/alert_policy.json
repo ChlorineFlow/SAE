@@ -1,0 +1,8 @@
+{
+ "threshold": 0.4,
+ "consecutive": 3,
+ "cooldown_minutes": 60,
+ "horizon_minutes": 720,
+ "window_rows": 72,
+ "step_minutes": 5
+}

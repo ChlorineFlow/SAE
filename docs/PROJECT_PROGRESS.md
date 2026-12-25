@@ -53,3 +53,10 @@
 - Alert evaluation (validation, logistic 55 features C=1, rule: 3 consecutive scores >= threshold, 60 min cooldown; true alert = onset 5-720 min later): threshold 0.40 chosen (<=1 false alert/24 h, best window F1): 34/76 eligible events detected (44.7%), median lead 8.5 h, 0.74 false alerts per 24 monitored patient-hours. Threshold 0.20: 79% detected at 3.4 false/24 h. Threshold chosen on validation, so optimistic; lead capped at 12 h by definition.
 - Alert breakdown at threshold 0.40 (validation): 232 true alerts, 62 in never-event patients, 13 in late-event patients, 122 in eligible-event patients more than 12 h early; 47% of detected events were already flagged before the 12 h horizon (model separates high-risk patients). Freeze v1 written and tagged (docs/FREEZE.md, reports/freeze_manifest.json, tag freeze-v1): 18 runs hashed, primary model M1 logistic with 55 features.
 - Test evaluation stage 1 (validation only) caught a tie-handling error in the fast bootstrap AP (XGBoost 55-feature model, 12 trees, many tied scores; 2e-3 off vs sklearn). Scoring code was correct (score difference 0). Bootstrap AP made tie-aware; test data not touched; freeze unaffected.
+
+## Test evaluation (once, under freeze-v1; tag test-eval-v1)
+- Prevalence 0.1019 (68 positive patients). Test AP: constant 0.102; M1 28 feat 0.364; M1 55 feat (primary) 0.360 [0.271, 0.478], AUROC 0.816, Brier 0.0780; XGB 40 feat 0.368; LSTM 3-seed 0.326 +- 0.013; M5 cross 0.336 +- 0.017; M5 no-cross 0.352 +- 0.002.
+- Paired AP differences (patient-level bootstrap): primary vs 28 features -0.004 [-0.017, +0.016] (55-feature post-hoc choice NOT confirmed); cross minus no-cross -0.016 [-0.041, +0.010]; primary vs cross +0.024 [-0.005, +0.064].
+- Event level (frozen policy): 26/68 detected (38.2%), median lead 8.2 h, false alerts 0.69 per 24 h strict / 0.38 lenient.
+- Sensitivity: from minute 720 AP 0.356; time-only AP 0.121 / AUROC 0.557; AUROC within sedation levels 0-2 about 0.77-0.78.
+- Stage 1 of the evaluation script caught a tie-handling error in the fast bootstrap AP before the test set was touched; fixed, freeze unaffected.
