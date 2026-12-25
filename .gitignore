@@ -1,6 +1,5 @@
 .venv/
 __pycache__/
-data/
 artifacts/
 sae_data.zip
 runs/**/*.joblib
@@ -11,3 +10,8 @@ checkpoints/
 checkpoints/
 reports/test/predictions/
 reports/test/predictions/
+data/*
+!data/live/
+!data/metadata/
+data/metadata/*
+!data/metadata/audit.csv

@@ -47,6 +47,8 @@ def test_map_change_formula_and_no_fill():
 
 needs_data = pytest.mark.skipif(not (ROOT / "data" / "live" / "synthetic_live_PT2403.csv").exists(),
                                 reason="dataset not present")
+needs_train = pytest.mark.skipif(not (ROOT / "data" / "raw" / "synthetic_sae_train.csv").exists(),
+                                 reason="training CSV not present")
 
 
 @needs_data
@@ -61,7 +63,7 @@ def test_pt2403_map_change_at_minute_360():
     assert df.minutes_since_sepsis[ends[0] - 71] == 5
 
 
-@needs_data
+@needs_train
 def test_train_counts():
     df = D.load_csv(ROOT / "data" / "raw" / "synthetic_sae_train.csv")
     X, ends, delta, y = D.to_arrays(df)
@@ -94,7 +96,7 @@ def test_features_live_equals_batch():
         assert np.array_equal(batch[k], F.engineered_from_window(D.get_window(X, ends[k])))
 
 def test_model_shapes():
-    import torch
+    torch = pytest.importorskip("torch")
     from ml.models.lstm import LSTMClassifier
     from ml.models.cross_attention import CrossAttentionNet
     x, d = torch.randn(4, 72, 27), torch.randn(4, 1)
